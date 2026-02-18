@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::content})}">
+<head>
+  <title th:text="${pet.id != null ? 'Редактировать питомца' : 'Новый питомец'}">Форма питомца</title>
+</head>
+<body>
+<div th:fragment="content">
+  <h1 th:text="${pet.id != null ? 'Редактировать питомца' : 'Новый питомец'}">Форма</h1>
+  <form th:action="@{/pets}" th:object="${pet}" method="post" class="mt-3">
+    <input type="hidden" th:field="*{id}" th:if="${pet.id != null}"/>
+    <div class="mb-2">
+      <label class="form-label">Владелец</label>
+      <select name="ownerId" class="form-select" required>
+        <option value="">— Выберите владельца —</option>
+        <option th:each="o : ${owners}" th:value="${o.id}" th:text="${o.lastName + ' ' + o.firstName}" th:selected="${pet.owner != null && pet.owner.id == o.id}"></option>
+      </select>
+    </div>
+    <div class="mb-2">
+      <label class="form-label">Кличка</label>
+      <input type="text" class="form-control" th:field="*{name}" required/>
+    </div>
+    <div class="mb-2">
+      <label class="form-label">Вид</label>
+      <input type="text" class="form-control" th:field="*{type}" placeholder="например: кошка, собака"/>
+    </div>
+    <div class="mb-2">
+      <label class="form-label">Дата рождения</label>
+      <input type="date" class="form-control" th:field="*{birthDate}"/>
+    </div>
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a th:href="@{/pets}" class="btn btn-secondary">Отмена</a>
+  </form>
+</div>
+</body>
+</html>

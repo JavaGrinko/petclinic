@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::content})}">
+<head>
+  <title>АльфаВет</title>
+</head>
+<body>
+<div th:fragment="content">
+  <h1>АльфаВет</h1>
+  <p class="lead">Ветеринарная клиника. Управление владельцами, питомцами и визитами.</p>
+  <div class="row g-3 mt-2">
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Владельцы</h5>
+          <p class="card-text">Список владельцев животных, добавление и редактирование.</p>
+          <a th:href="@{/owners}" class="btn btn-primary">Перейти</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Питомцы</h5>
+          <p class="card-text">Регистрация питомцев и привязка к владельцам.</p>
+          <a th:href="@{/pets}" class="btn btn-primary">Перейти</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Визиты</h5>
+          <p class="card-text">Учёт визитов в клинику с датой и описанием.</p>
+          <a th:href="@{/visits}" class="btn btn-primary">Перейти</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

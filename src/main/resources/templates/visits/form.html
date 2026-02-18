@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::content})}">
+<head>
+  <title th:text="${visit.id != null ? 'Редактировать визит' : 'Новый визит'}">Форма визита</title>
+</head>
+<body>
+<div th:fragment="content">
+  <h1 th:text="${visit.id != null ? 'Редактировать визит' : 'Новый визит'}">Форма</h1>
+  <form th:action="@{/visits}" th:object="${visit}" method="post" class="mt-3">
+    <input type="hidden" th:field="*{id}" th:if="${visit.id != null}"/>
+    <div class="mb-2">
+      <label class="form-label">Питомец</label>
+      <select name="petId" class="form-select" required>
+        <option value="">— Выберите питомца —</option>
+        <option th:each="p : ${pets}" th:value="${p.id}" th:text="${p.name + (p.owner != null ? ' (' + p.owner.lastName + ')' : '')}" th:selected="${visit.pet != null && visit.pet.id == p.id}"></option>
+      </select>
+    </div>
+    <div class="mb-2">
+      <label class="form-label">Дата визита</label>
+      <input type="date" class="form-control" th:field="*{date}" required/>
+    </div>
+    <div class="mb-2">
+      <label class="form-label">Описание</label>
+      <textarea class="form-control" th:field="*{description}" rows="3"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a th:href="@{/visits}" class="btn btn-secondary">Отмена</a>
+  </form>
+</div>
+</body>
+</html>

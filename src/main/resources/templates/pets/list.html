@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::content})}">
+<head>
+  <title>Питомцы</title>
+</head>
+<body>
+<div th:fragment="content">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Питомцы</h1>
+    <a th:href="@{/pets/new}" class="btn btn-primary">Добавить питомца</a>
+  </div>
+  <table class="table table-striped">
+    <thead>
+    <tr>
+      <th>Кличка</th>
+      <th>Вид</th>
+      <th>Дата рождения</th>
+      <th>Владелец</th>
+      <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="pet : ${pets}">
+      <td th:text="${pet.name}"></td>
+      <td th:text="${pet.type}"></td>
+      <td th:text="${pet.birthDate != null} ? ${#temporals.format(pet.birthDate, 'dd.MM.yyyy')} : ''"></td>
+      <td th:text="${pet.owner != null} ? (pet.owner.lastName + ' ' + pet.owner.firstName) : ''"></td>
+      <td>
+        <a th:href="@{/pets/{id}/edit(id=${pet.id})}" class="btn btn-sm btn-outline-secondary">Изменить</a>
+        <form th:action="@{/pets/{id}/delete(id=${pet.id})}" method="post" class="d-inline" onsubmit="return confirm('Удалить питомца?');">
+          <button type="submit" class="btn btn-sm btn-outline-danger">Удалить</button>
+        </form>
+      </td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(pets)}">
+      <td colspan="5" class="text-muted">Нет питомцев. Сначала добавьте владельцев, затем <a th:href="@{/pets/new}">добавьте питомца</a>.</td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

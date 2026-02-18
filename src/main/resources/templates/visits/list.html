@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::content})}">
+<head>
+  <title>Визиты</title>
+</head>
+<body>
+<div th:fragment="content">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Визиты</h1>
+    <a th:href="@{/visits/new}" class="btn btn-primary">Добавить визит</a>
+  </div>
+  <table class="table table-striped">
+    <thead>
+    <tr>
+      <th>Дата</th>
+      <th>Питомец</th>
+      <th>Описание</th>
+      <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="visit : ${visits}">
+      <td th:text="${#temporals.format(visit.date, 'dd.MM.yyyy')}"></td>
+      <td th:text="${visit.pet != null} ? visit.pet.name : ''"></td>
+      <td th:text="${visit.description}"></td>
+      <td>
+        <a th:href="@{/visits/{id}/edit(id=${visit.id})}" class="btn btn-sm btn-outline-secondary">Изменить</a>
+        <form th:action="@{/visits/{id}/delete(id=${visit.id})}" method="post" class="d-inline" onsubmit="return confirm('Удалить визит?');">
+          <button type="submit" class="btn btn-sm btn-outline-danger">Удалить</button>
+        </form>
+      </td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(visits)}">
+      <td colspan="4" class="text-muted">Нет визитов. <a th:href="@{/visits/new}">Добавить визит</a></td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::content})}">
+<head>
+  <title>Владельцы</title>
+</head>
+<body>
+<div th:fragment="content">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Владельцы</h1>
+    <a th:href="@{/owners/new}" class="btn btn-primary">Добавить владельца</a>
+  </div>
+  <table class="table table-striped">
+    <thead>
+    <tr>
+      <th>Имя</th>
+      <th>Фамилия</th>
+      <th>Адрес</th>
+      <th>Город</th>
+      <th>Телефон</th>
+      <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="owner : ${owners}">
+      <td th:text="${owner.firstName}"></td>
+      <td th:text="${owner.lastName}"></td>
+      <td th:text="${owner.address}"></td>
+      <td th:text="${owner.city}"></td>
+      <td th:text="${owner.telephone}"></td>
+      <td>
+        <a th:href="@{/owners/{id}/edit(id=${owner.id})}" class="btn btn-sm btn-outline-secondary">Изменить</a>
+        <form th:action="@{/owners/{id}/delete(id=${owner.id})}" method="post" class="d-inline" onsubmit="return confirm('Удалить владельца?');">
+          <button type="submit" class="btn btn-sm btn-outline-danger">Удалить</button>
+        </form>
+      </td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(owners)}">
+      <td colspan="6" class="text-muted">Нет владельцев. <a th:href="@{/owners/new}">Добавить</a></td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>
